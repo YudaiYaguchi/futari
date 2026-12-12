@@ -7,6 +7,26 @@
 @source "../../../components/**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
 
+@theme {
+    --animate-logo-left: logo-left 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-logo-right: logo-right 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    --animate-logo-pulse: logo-pulse 1.2s ease-in-out infinite;
+
+    @keyframes logo-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(0.7); }
+    }
+    @keyframes logo-left {
+        from { opacity: 0; transform: translateX(-24px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes logo-right {
+        from { opacity: 0; transform: translateX(24px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
     --color-sidebar-ring: var(--sidebar-ring);
