@@ -1,6 +1,6 @@
 import { Hono } from "hono"
-import { logger } from "hono/logger"
-import { etag } from "hono/etag"
+import { healthRoutes } from "@/presentation/health.ts"
+import { placesRoutes } from "@/presentation/places.ts"
 
 const app = new Hono()
 
@@ -13,8 +13,7 @@ app.use(async (c, next) => {
   )
 })
 
-app.get("/", (c) => {
-  return c.text("Hello Hono!")
-})
+app.route("/health", healthRoutes)
+app.route("/places", placesRoutes)
 
 export default app
