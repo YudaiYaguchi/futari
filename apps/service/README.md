@@ -37,10 +37,18 @@ apps/service/
     ├── application/             # ユースケース（処理の手順）
     │   └── search-places.ts     # 場所を検索する
     ├── domain/                  # エンティティとルール（未作成・追加予定）
-    └── infrastructure/          # DB や外部 API との接続（未作成・追加予定）
+    └── infrastructure/
+        └── prisma/              # Prisma（PostgreSQL）の設定とスキーマ（contract.prisma）
 ```
 
-`domain/` と `infrastructure/` は、中身ができたときに作成します。
+`domain/` は、中身ができたときに作成します。
+
+## データベース（Prisma / PostgreSQL）
+
+- 接続先は `.env` の `DATABASE_URL` に書きます（例は `.env.example`）。PostgreSQL 15 以上が必要です。
+- スキーマは `src/infrastructure/prisma/contract.prisma` に書きます。
+- スキーマを変えたら `pnpm contract:emit` で `contract.json` と `contract.d.ts` を生成します。
+- 生成された `src/infrastructure/prisma/db.ts` の `db` を、infrastructure 経由で使います。
 
 ## アーキテクチャ
 

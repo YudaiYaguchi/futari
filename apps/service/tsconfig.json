@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "module": "NodeNext",
+    "module": "preserve",
     "strict": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
@@ -18,7 +18,9 @@
       ]
     },
     "allowImportingTsExtensions": true,
-    "noEmit": true
+    "noEmit": true,
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true
   },
   "exclude": [
     "node_modules"
