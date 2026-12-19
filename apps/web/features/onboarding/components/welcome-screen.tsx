@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { buttonVariants } from "@workspace/ui/components/button"
 import { cn } from "@workspace/ui/lib/utils"
+import { ROUTES } from "@/lib/routes"
 
 import { FutariLogo } from "@/components/futari-logo"
 
@@ -19,7 +20,7 @@ export function WelcomeScreen() {
 
       <div className="flex flex-col items-center gap-4">
         <Link
-          href="/signup"
+          href={ROUTES.map}
           className={cn(
             buttonVariants(),
             "h-12 w-full rounded-2xl bg-white text-base font-semibold text-black hover:bg-white/90 md:w-64"
